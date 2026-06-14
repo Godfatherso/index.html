@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asake — My Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c87044;
+    --gold-dim: #8a4d2e;
+    --cream: #f0e6d8;
+    --muted: #b09070;
+    --faint: #7a6050;
+    --bg: #0d0a08;
+    --bg2: #0a0806;
+    --border: #2a2018;
+    --border-mid: #3a2e24;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── EDIT BAR ── */
+  #edit-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: #1a1310ee;
+    backdrop-filter: blur(8px);
+    border-bottom: 0.5px solid var(--border-mid);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #edit-bar span {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--faint);
+    text-transform: uppercase;
+  }
+
+  .bar-btn {
+    background: transparent;
+    border: 0.5px solid var(--border-mid);
+    color: var(--muted);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .bar-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .bar-btn.primary { border-color: var(--gold); color: var(--gold); }
+  .bar-btn.primary:hover { background: var(--gold); color: var(--bg); }
+
+  .bar-actions { display: flex; gap: 8px; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 32px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, #c8704418 0%, transparent 70%);
+    top: 30%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  #petals-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 16vw, 140px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .hero-aka {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--faint);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .v-line {
+    width: 0.5px;
+    height: 64px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 48px;
+  }
+
+  .hero-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-style: italic;
+    font-weight: 300;
+    color: #d4c4b0;
+    max-width: 580px;
+    line-height: 1.8;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border-mid);
+  }
+
+  .h-line { width: 60px; height: 0.5px; background: var(--border-mid); margin: 64px auto; }
+
+  /* ── PHOTOS ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .photo-wrap { display: flex; flex-direction: column; gap: 10px; }
+
+  .photo-slot {
+    aspect-ratio: 3/4;
+    background: #130f0c;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+
+  .photo-slot:hover { border-color: var(--gold); }
+
+  .photo-slot img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: absolute; inset: 0;
+    display: none;
+  }
+
+  .photo-slot.loaded img { display: block; }
+
+  .slot-placeholder {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px;
+    transition: opacity 0.3s;
+  }
+
+  .photo-slot.loaded .slot-placeholder { opacity: 0; pointer-events: none; }
+  .photo-slot.loaded:hover .slot-placeholder { opacity: 1; }
+
+  .slot-icon {
+    width: 32px; height: 32px;
+    border: 0.5px solid #4a3828;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .slot-hint {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #5a4030;
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .photo-slot input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+  }
+
+  .photo-cap {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    color: var(--faint);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── REASONS ── */
+  .reasons { display: flex; flex-direction: column; gap: 24px; }
+
+  .reason {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: 28px 32px;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    transition: border-color 0.4s;
+    position: relative;
+  }
+
+  .reason:hover { border-color: var(--gold-dim); }
+
+  .reason-n {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: #2e2419;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 44px;
+    text-align: right;
+    user-select: none;
+  }
+
+  .reason-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    color: #d4c4b0;
+    line-height: 1.55;
+    padding-top: 10px;
+    outline: none;
+  }
+
+  .reason-body:focus {
+    color: var(--cream);
+    border-bottom: 0.5px solid var(--gold);
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 28px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px; bottom: 10px;
+    width: 0.5px;
+    background: linear-gradient(to bottom, transparent, var(--gold) 8%, var(--gold) 92%, transparent);
+  }
+
+  .tl-item { position: relative; padding: 0 0 52px 36px; }
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -5px; top: 7px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--bg);
+  }
+
+  .tl-date {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    outline: none;
+  }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 8px;
+    outline: none;
+  }
+
+  .tl-desc {
+    font-size: 14px;
+    color: var(--faint);
+    line-height: 1.7;
+    outline: none;
+    max-width: 520px;
+  }
+
+  [contenteditable]:focus {
+    outline: none;
+    border-bottom: 0.5px solid var(--gold-dim);
+  }
+
+  [contenteditable]:empty::before {
+    content: attr(data-placeholder);
+    color: #3a2e24;
+  }
+
+  .edit-hint {
+    display: none;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #5a4030;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  body.editing .edit-hint { display: block; }
+  body.editing [contenteditable] { cursor: text; }
+  body.editing .reason:hover { border-color: var(--gold); }
+
+  .edit-mode-notice {
+    display: none;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  body.editing #edit-bar .edit-mode-notice { display: inline; }
+  body.editing #edit-bar .view-mode-notice { display: none; }
+
+  /* ── CLOSING ── */
+  .closing {
+    text-align: center;
+    padding: 80px 32px 120px;
+    background: var(--bg2);
+  }
+
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 8vw, 68px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.3;
+    margin: 48px 0 32px;
+    outline: none;
+  }
+
+  .closing-sig {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: #4a3828;
+    text-transform: uppercase;
+    outline: none;
+  }
+
+  .heart { color: var(--gold); }
+
+  /* ── PRINT / SHARE ── */
+  @media print {
+    #edit-bar { display: none !important; }
+    body { background: #fff; color: #111; }
+    .hero { background: #fdf8f3; }
+  }
+
+  @media (max-width: 600px) {
+    .photo-grid { grid-template-columns: 1fr 1fr; }
+    .photo-wrap:nth-child(3), .photo-wrap:nth-child(4) { display: none; }
+    .reason { flex-direction: column; gap: 8px; padding: 20px; }
+    .reason-n { font-size: 32px; width: auto; }
+    .reason-body { font-size: 18px; padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Edit Bar ── -->
+<div id="edit-bar">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <span class="view-mode-notice">Your page for Asake</span>
+    <span class="edit-mode-notice">✦ Editing — click any text to change it</span>
+  </div>
+  <div class="bar-actions">
+    <button class="bar-btn" id="toggle-edit-btn" onclick="toggleEdit()">Edit page</button>
+    <button class="bar-btn primary" onclick="sharePage()">Share / Download</button>
+  </div>
+</div>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <canvas id="petals-canvas"></canvas>
+
+  <p class="eyebrow" contenteditable="false" data-placeholder="A celebration of">A celebration of</p>
+  <h1 class="hero-name" contenteditable="false" data-placeholder="Her name">Asake</h1>
+  <p class="hero-aka" contenteditable="false" data-placeholder="Nicknames · terms of endearment">Kwase &nbsp;·&nbsp; My love &nbsp;·&nbsp; My everything</p>
+
+  <div class="v-line"></div>
+
+  <p class="hero-quote" contenteditable="false" data-placeholder="An opening quote or message...">
+    "Some people are so beautifully rare that the world becomes brighter just because they exist."
+  </p>
+</section>
+
+<!-- ── Photos ── -->
+<div class="section">
+  <div class="section-eyebrow">Moments with you</div>
+  <div class="photo-grid">
+
+    <div class="photo-wrap">
+      <div class="photo-slot" id="slot-0">
+        <img id="img-0" src="" alt="">
+        <div class="slot-placeholder">
+          <div class="slot-icon">+</div>
+          <div class="slot-hint">Click to add photo</div>
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(0,this)">
+      </div>
+      <div class="photo-cap" contenteditable="false" data-placeholder="Caption...">First chapter</div>
+    </div>
+
+    <div class="photo-wrap">
+      <div class="photo-slot" id="slot-1">
+        <img id="img-1" src="" alt="">
+        <div class="slot-placeholder">
+          <div class="slot-icon">+</div>
+          <div class="slot-hint">Click to add photo</div>
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(1,this)">
+      </div>
+      <div class="photo-cap" contenteditable="false" data-placeholder="Caption...">She said yes</div>
+    </div>
+
+    <div class="photo-wrap">
+      <div class="photo-slot" id="slot-2">
+        <img id="img-2" src="" alt="">
+        <div class="slot-placeholder">
+          <div class="slot-icon">+</div>
+          <div class="slot-hint">Click to add photo</div>
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(2,this)">
+      </div>
+      <div class="photo-cap" contenteditable="false" data-placeholder="Caption...">Becoming one</div>
+    </div>
+
+    <div class="photo-wrap">
+      <div class="photo-slot" id="slot-3">
+        <img id="img-3" src="" alt="">
+        <div class="slot-placeholder">
+          <div class="slot-icon">+</div>
+          <div class="slot-hint">Click to add photo</div>
+        </div>
+        <input type="file" accept="image/*" onchange="loadPhoto(3,this)">
+      </div>
+      <div class="photo-cap" contenteditable="false" data-placeholder="Caption...">The present</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="h-line"></div>
+
+<!-- ── Reasons ── -->
+<div class="section">
+  <div class="section-eyebrow">Why I love her</div>
+  <div class="reasons" id="reasons-list">
+
+    <div class="reason">
+      <div class="reason-n">I</div>
+      <div>
+        <div class="reason-body" contenteditable="false" data-placeholder="Write a reason...">She is beautifully gorgeous — a rare kind of beauty that lights up every room she walks into.</div>
+        <div class="edit-hint">Click to edit</div>
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="reason-n">II</div>
+      <div>
+        <div class="reason-body" contenteditable="false" data-placeholder="Write a reason...">She loves without limits — her warmth wraps around everything and everyone she holds dear.</div>
+        <div class="edit-hint">Click to edit</div>
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="reason-n">III</div>
+      <div>
+        <div class="reason-body" contenteditable="false" data-placeholder="Write a reason...">Her generosity is boundless — she gives of herself freely, and it makes the world around her a softer place.</div>
+        <div class="edit-hint">Click to edit</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 24px; display: none;" id="add-reason-wrap">
+    <button class="bar-btn" onclick="addReason()" style="font-size:11px;">+ Add another reason</button>
+  </div>
+</div>
+
+<div class="h-line"></div>
+
+<!-- ── Timeline ── -->
+<div class="section">
+  <div class="section-eyebrow">Our story</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date" contenteditable="false" data-placeholder="Date">December 2017</div>
+      <div class="tl-title" contenteditable="false" data-placeholder="Milestone title">The beginning</div>
+      <div class="tl-desc" contenteditable="false" data-placeholder="A line about this moment...">The universe decided it was time for our paths to cross. And everything changed.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date" contenteditable="false" data-placeholder="Date">1st March 2019</div>
+      <div class="tl-title" contenteditable="false" data-placeholder="Milestone title">She said yes</div>
+      <div class="tl-desc" contenteditable="false" data-placeholder="A line about this moment...">I asked her to be mine forever. She said yes. That was the happiest day of my life — until more came.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date" contenteditable="false" data-placeholder="Date">19th November 2019</div>
+      <div class="tl-title" contenteditable="false" data-placeholder="Milestone title">We became one</div>
+      <div class="tl-desc" contenteditable="false" data-placeholder="A line about this moment...">In front of everyone we love, we promised each other forever. A day I will carry in my heart always.</div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date" contenteditable="false" data-placeholder="Date">19th December 2020</div>
+      <div class="tl-title" contenteditable="false" data-placeholder="Milestone title">We became parents</div>
+      <div class="tl-desc" contenteditable="false" data-placeholder="A line about this moment...">She gave us the greatest gift — watching her become a mother made me love her even more, if that was even possible.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Closing ── -->
+<div class="closing">
+  <div class="v-line"></div>
+  <div class="closing-text" contenteditable="false" data-placeholder="A closing message...">
+    Forever yours,<br>my Asake <span class="heart">♥</span>
+  </div>
+  <div class="closing-sig" contenteditable="false" data-placeholder="Signed...">With all the love I have</div>
+</div>
+
+<script>
+  /* ── Petal animation ── */
+  const canvas = document.getElementById('petals-canvas');
+  const ctx = canvas.getContext('2d');
+  let petals = [];
+
+  function resizeCanvas() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+
+  function initPetals() {
+    petals = Array.from({length: 22}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 3 + Math.random() * 4,
+      speed: 0.4 + Math.random() * 0.8,
+      drift: (Math.random() - 0.5) * 0.4,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.02,
+      alpha: 0.1 + Math.random() * 0.25,
+    }));
+  }
+
+  function drawPetals() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    petals.forEach(p => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = '#c87044';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.r, p.r * 1.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      p.y += p.speed;
+      p.x += p.drift;
+      p.angle += p.spin;
+      if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+    });
+    requestAnimationFrame(drawPetals);
+  }
+
+  window.addEventListener('resize', () => { resizeCanvas(); initPetals(); });
+  resizeCanvas(); initPetals(); drawPetals();
+
+  /* ── Photo upload ── */
+  function loadPhoto(index, input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.getElementById('img-' + index);
+      const slot = document.getElementById('slot-' + index);
+      img.src = e.target.result;
+      slot.classList.add('loaded');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ── Edit mode ── */
+  let editing = false;
+
+  function toggleEdit() {
+    editing = !editing;
+    document.body.classList.toggle('editing', editing);
+    const btn = document.getElementById('toggle-edit-btn');
+    btn.textContent = editing ? 'Done editing' : 'Edit page';
+    btn.classList.toggle('primary', editing);
+    document.getElementById('add-reason-wrap').style.display = editing ? 'block' : 'none';
+
+    document.querySelectorAll('[contenteditable]').forEach(el => {
+      el.contentEditable = editing ? 'true' : 'false';
+    });
+  }
+
+  /* ── Add reason ── */
+  let reasonCount = 3;
+  const numerals = ['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+
+  function addReason() {
+    reasonCount++;
+    const list = document.getElementById('reasons-list');
+    const div = document.createElement('div');
+    div.className = 'reason';
+    div.innerHTML = `
+      <div class="reason-n">${numerals[reasonCount-1] || reasonCount}</div>
+      <div>
+        <div class="reason-body" contenteditable="true" data-placeholder="Write a reason..."></div>
+        <div class="edit-hint">Click to edit</div>
+      </div>
+    `;
+    list.appendChild(div);
+  }
+
+  /* ── Share / Download ── */
+  function sharePage() {
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asake — My Love</title>
+<style>
+${document.querySelector('style').innerHTML}
+#edit-bar { display: none !important; }
+</style>
+</head>
+<body style="padding-top:0">
+${document.querySelector('.hero').outerHTML}
+${document.querySelector('.section:nth-of-type(1)').outerHTML}
+<div class="h-line"></div>
+${document.querySelector('.section:nth-of-type(2)').outerHTML}
+<div class="h-line"></div>
+${document.querySelector('.section:nth-of-type(3)').outerHTML}
+${document.querySelector('.closing').outerHTML}
+</body>
+</html>`;
+
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'asake.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+</script>
+</body>
+</html>
